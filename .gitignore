@@ -1,0 +1,12 @@
+node_modules/
+dist/
+out/
+release/
+.vite/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
+
+# Local Store capture that contains a developer machine path.
+apps/desktop/store-assets/screenshots/01-welcome.png

@@ -1,0 +1,6 @@
+:root { font-family: Inter, system-ui, sans-serif; color: #edf4ff; background: #0d1520; }
+body { min-height: 100vh; margin: 0; display: grid; place-items: center; background: radial-gradient(circle at 50% 15%, #193d58, #0a1018 65%); }
+main { text-align: center; }
+span { color: #58ddb8; font-size: 11px; font-weight: 800; letter-spacing: .16em; }
+h1 { margin: 10px 0 20px; font-size: clamp(30px, 7vw, 68px); }
+button { padding: 11px 18px; border: 0; border-radius: 9px; color: white; background: #725fff; cursor: pointer; }

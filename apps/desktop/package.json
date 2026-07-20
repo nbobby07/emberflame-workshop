@@ -1,0 +1,67 @@
+{
+  "name": "@workshop/desktop",
+  "version": "0.1.0",
+  "description": "A local-first spatial workspace for coding agents, workflows, terminals, previews, and Git publishing.",
+  "author": "Emberframe Software",
+  "private": true,
+  "type": "module",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "package:win": "electron-vite build && electron-builder --win nsis --x64",
+    "package:store": "electron-vite build && electron-builder --win appx --x64"
+  },
+  "dependencies": {
+    "@workshop/shared": "workspace:*",
+    "@electron-toolkit/utils": "^4.0.0",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "@xyflow/react": "^12.11.2",
+    "electron-store": "^11.0.2",
+    "lucide-react": "^1.25.0",
+    "node-pty": "^1.1.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "react-markdown": "^10.1.0",
+    "zod": "^4.4.3",
+    "zustand": "^5.0.14"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "electron": "39.8.10",
+    "electron-builder": "^26.15.3",
+    "electron-vite": "^5.0.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.1.5",
+    "vitest": "^4.1.10"
+  },
+  "build": {
+    "appId": "dev.workshop.desktop",
+    "productName": "Workshop",
+    "directories": { "output": "release" },
+    "files": ["out/**/*", "package.json"],
+    "asarUnpack": ["**/*.node", "**/node-pty/build/Release/**/*"],
+    "npmRebuild": false,
+    "win": {
+      "target": ["nsis"],
+      "icon": "build/icon.png",
+      "artifactName": "Workshop-${version}-x64.${ext}"
+    },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true },
+    "appx": {
+      "applicationId": "Workshop",
+      "identityName": "EmberframeSoftware.EmberframeWorkshop",
+      "publisher": "CN=EA00FA65-64E4-4284-B0AA-C490451C960A",
+      "publisherDisplayName": "Emberframe Software",
+      "displayName": "Emberframe Workshop",
+      "languages": ["en-US"],
+      "backgroundColor": "#0b1118",
+      "artifactName": "Emberframe-Workshop-${version}-${arch}.${ext}"
+    }
+  }
+}
