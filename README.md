@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="apps/desktop/store-assets/logos/Emberframe-Studio-Super-Hero-1920x1080.png" alt="Emberframe Studio ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Build software with agents on a spatial canvas" width="100%" />
+<img src="apps/desktop/store-assets/logos/Emberframe-Studio-Super-Hero-1920x1080.png" alt="Emberframe Studio - Build software with agents on a spatial canvas" width="100%" />
 
 # Emberframe Studio
 
@@ -14,7 +14,7 @@
 
 **Emberframe Studio is a Windows-first, local-first desktop environment for orchestrating coding agents, project context, live previews, approvals, and Git workflows on one persistent canvas.**
 
-[Features](#what-you-can-do) Ãƒâ€š |  [How it works](#how-it-works) Ãƒâ€š |  [Quick start](#quick-start) Ãƒâ€š |  [Architecture](#architecture) Ãƒâ€š |  [Microsoft Store](https://apps.microsoft.com/detail/9PH93K461N3X)
+[Features](#what-you-can-do) | [How it works](#how-it-works) | [Quick start](#quick-start) | [Architecture](#architecture) | [Microsoft Store](https://apps.microsoft.com/detail/9PH93K461N3X)
 
 </div>
 
@@ -147,7 +147,7 @@ flowchart TB
 
     Renderer <-->|"typed IPC"| Bridge
     Bridge <--> Main
-    Adapters --> CLIs["Codex Ãƒâ€š |  Claude Code Ãƒâ€š |  Gemini Ãƒâ€š |  custom commands"]
+    Adapters --> CLIs["Codex | Claude Code | Gemini | custom commands"]
     Git --> Repo["Local Git repository"]
     Preview --> Loopback["Isolated loopback preview"]
 ```
@@ -201,13 +201,15 @@ The human developer directed the product vision, selected features and tradeoffs
 
 ## Technology
 
-[Electron](https://www.electronjs.org/) Ãƒâ€š |  [React](https://react.dev/) Ãƒâ€š |  [TypeScript](https://www.typescriptlang.org/) Ãƒâ€š |  [Vite](https://vite.dev/) Ãƒâ€š |  [React Flow](https://reactflow.dev/) Ãƒâ€š |  [SQLite](https://www.sqlite.org/) Ãƒâ€š |  [xterm.js](https://xtermjs.org/) Ãƒâ€š |  [node-pty](https://github.com/microsoft/node-pty) Ãƒâ€š |  [Zod](https://zod.dev/) Ãƒâ€š |  [Git](https://git-scm.com/)
+[Electron](https://www.electronjs.org/) | [React](https://react.dev/) | [TypeScript](https://www.typescriptlang.org/) | [Vite](https://vite.dev/) | [React Flow](https://reactflow.dev/) | [SQLite](https://www.sqlite.org/) | [xterm.js](https://xtermjs.org/) | [node-pty](https://github.com/microsoft/node-pty) | [Zod](https://zod.dev/) | [Git](https://git-scm.com/)
 
 ---
 
 <div align="center">
 
 Built by **Emberframe Software**
+
+
 
 
 
