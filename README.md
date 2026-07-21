@@ -178,9 +178,24 @@ Emberframe Workshop is an early Windows release. The core spatial canvas, agent 
 
 ## Built with
 
-[Electron](https://www.electronjs.org/) · [React](https://react.dev/) · [TypeScript](https://www.typescriptlang.org/) · [Vite](https://vite.dev/) · [React Flow](https://reactflow.dev/) · [SQLite](https://www.sqlite.org/) · [xterm.js](https://xtermjs.org/) · [node-pty](https://github.com/microsoft/node-pty) · [Zod](https://zod.dev/) · [Git](https://git-scm.com/)
+### How Codex and GPT-5.6 were used
 
-Emberframe Workshop was designed and developed with assistance from **OpenAI GPT-5.6 Sol at high reasoning effort**.
+Emberframe Workshop was built collaboratively in **Codex using GPT-5.6 Sol at high reasoning effort**. Codex served as the primary engineering environment throughout the project rather than being used only for isolated code generation.
+
+GPT-5.6 helped turn the original product concept into a working desktop application by:
+
+- Designing the Electron, React, TypeScript, SQLite, and isolated-preload architecture
+- Implementing the spatial canvas, typed connections, workflow scheduler, agent adapters, terminals, previews, and Git worktree lifecycle
+- Diagnosing Windows-specific failures involving Electron packaging, ConPTY, command invocation, process cleanup, and workflow recovery
+- Writing and running unit tests for graph validation, path containment, adapters, Git operations, persistence, and scheduling
+- Iterating on the interface using real screenshots and observed runtime behavior
+- Creating the Microsoft Store packaging configuration, product assets, submission copy, and documentation
+
+The human developer directed the product vision, selected features and tradeoffs, tested each iteration, supplied runtime feedback, and approved all repository and publishing actions. Codex and GPT-5.6 accelerated implementation while those product and release decisions remained human-controlled.
+
+## Technology
+
+[Electron](https://www.electronjs.org/) · [React](https://react.dev/) · [TypeScript](https://www.typescriptlang.org/) · [Vite](https://vite.dev/) · [React Flow](https://reactflow.dev/) · [SQLite](https://www.sqlite.org/) · [xterm.js](https://xtermjs.org/) · [node-pty](https://github.com/microsoft/node-pty) · [Zod](https://zod.dev/) · [Git](https://git-scm.com/)
 
 ---
 
