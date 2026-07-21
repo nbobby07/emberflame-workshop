@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="apps/desktop/store-assets/logos/Emberframe-Studio-Super-Hero-1920x1080.png" alt="Emberframe Studio — Build software with agents on a spatial canvas" width="100%" />
+<img src="apps/desktop/store-assets/logos/Emberframe-Studio-Super-Hero-1920x1080.png" alt="Emberframe Studio Ã¢â‚¬â€ Build software with agents on a spatial canvas" width="100%" />
 
 # Emberframe Studio
 
@@ -14,7 +14,7 @@
 
 **Emberframe Studio is a Windows-first, local-first desktop environment for orchestrating coding agents, project context, live previews, approvals, and Git workflows on one persistent canvas.**
 
-[Features](#what-you-can-do) · [How it works](#how-it-works) · [Quick start](#quick-start) · [Architecture](#architecture) · [Microsoft Store](https://apps.microsoft.com/detail/9PH93K461N3X)
+[Features](#what-you-can-do) Ã‚Â· [How it works](#how-it-works) Ã‚Â· [Quick start](#quick-start) Ã‚Â· [Architecture](#architecture) Ã‚Â· [Microsoft Store](https://apps.microsoft.com/detail/9PH93K461N3X)
 
 </div>
 
@@ -45,33 +45,33 @@ Move beyond one agent in one chat. Arrange the development process visually, con
 
 ## What you can do
 
-| | Capability | What it gives you |
-|---|---|---|
-| 🧠 | **Multiple coding agents** | Run Codex, Claude Code, Gemini, or a configurable command using your existing local login. |
-| 🕸️ | **Visual workflow DAGs** | Build sequential or parallel workflows with typed control and context connections. |
-| 🌿 | **Isolated Git runs** | Give every run its own branch and worktree so experiments never silently overwrite your main checkout. |
-| 🖥️ | **Real terminals** | Work through interactive Windows ConPTY sessions without leaving the canvas. |
-| 🌐 | **Live previews** | Launch a local development server and inspect the app beside the agents building it. |
-| 📝 | **Context nodes** | Feed Markdown briefs, selected files, preview URLs, and previous step results into downstream agents. |
-| 🛡️ | **Approval gates** | Pause before elevated agent runs or sensitive Git publishing actions. |
-| 🔀 | **Branches and joins** | Let independent agents work concurrently, then synchronize their results for integration. |
-| ♻️ | **Recovery and resume** | Preserve completed work and retry from the failed or interrupted step. |
-| 🚀 | **Controlled publishing** | Review the diff, merge locally, or create a draft GitHub pull request when you are ready. |
+| Capability | What it gives you |
+|---|---|
+| **Multiple coding agents** | Run Codex, Claude Code, Gemini, or a configurable command using your existing local login. |
+| **Visual workflow DAGs** | Build sequential or parallel workflows with typed control and context connections. |
+| **Isolated Git runs** | Give every run its own branch and worktree so experiments never silently overwrite your main checkout. |
+| **Real terminals** | Work through interactive Windows ConPTY sessions without leaving the canvas. |
+| **Live previews** | Launch a local development server and inspect the app beside the agents building it. |
+| **Context nodes** | Feed Markdown briefs, selected files, preview URLs, and previous step results into downstream agents. |
+| **Approval gates** | Pause before elevated agent runs or sensitive Git publishing actions. |
+| **Branches and joins** | Let independent agents work concurrently, then synchronize their results for integration. |
+| **Recovery and resume** | Preserve completed work and retry from the failed or interrupted step. |
+| **Controlled publishing** | Review the diff, merge locally, or create a draft GitHub pull request when you are ready. |
 
 ## How it works
 
 ```mermaid
 flowchart LR
-    Brief["📝 Build brief"] -->|context| Plan["🧠 Planning agent"]
-    Files["📁 Project files"] -->|context| Plan
+    Brief["Build brief"] -->|context| Plan["Planning agent"]
+    Files["Project files"] -->|context| Plan
     Plan -->|control| Split{"Parallel work"}
-    Split --> UI["🎨 Frontend agent"]
-    Split --> API["⚙️ Backend agent"]
-    UI --> Join["🔀 Join"]
+    Split --> UI["Frontend agent"]
+    Split --> API["Backend agent"]
+    UI --> Join["Join"]
     API --> Join
-    Join --> Review["🔎 Integration & QA"]
-    Review --> Approval["🛡️ Approval gate"]
-    Approval --> Publish["🚀 Merge or draft PR"]
+    Join --> Review["Integration & QA"]
+    Review --> Approval["Approval gate"]
+    Approval --> Publish["Merge or draft PR"]
 
     classDef context fill:#0f766e,stroke:#5eead4,color:#fff;
     classDef agent fill:#172554,stroke:#818cf8,color:#fff;
@@ -147,7 +147,7 @@ flowchart TB
 
     Renderer <-->|"typed IPC"| Bridge
     Bridge <--> Main
-    Adapters --> CLIs["Codex · Claude Code · Gemini · custom commands"]
+    Adapters --> CLIs["Codex Ã‚Â· Claude Code Ã‚Â· Gemini Ã‚Â· custom commands"]
     Git --> Repo["Local Git repository"]
     Preview --> Loopback["Isolated loopback preview"]
 ```
@@ -201,12 +201,12 @@ The human developer directed the product vision, selected features and tradeoffs
 
 ## Technology
 
-[Electron](https://www.electronjs.org/) · [React](https://react.dev/) · [TypeScript](https://www.typescriptlang.org/) · [Vite](https://vite.dev/) · [React Flow](https://reactflow.dev/) · [SQLite](https://www.sqlite.org/) · [xterm.js](https://xtermjs.org/) · [node-pty](https://github.com/microsoft/node-pty) · [Zod](https://zod.dev/) · [Git](https://git-scm.com/)
+[Electron](https://www.electronjs.org/) Ã‚Â· [React](https://react.dev/) Ã‚Â· [TypeScript](https://www.typescriptlang.org/) Ã‚Â· [Vite](https://vite.dev/) Ã‚Â· [React Flow](https://reactflow.dev/) Ã‚Â· [SQLite](https://www.sqlite.org/) Ã‚Â· [xterm.js](https://xtermjs.org/) Ã‚Â· [node-pty](https://github.com/microsoft/node-pty) Ã‚Â· [Zod](https://zod.dev/) Ã‚Â· [Git](https://git-scm.com/)
 
 ---
 
 <div align="center">
 
-Built by **Emberframe Software** 🔥
+Built by **Emberframe Software**
 
-</div>
+
