@@ -118,6 +118,12 @@ pnpm package:win    # Build the private-alpha Windows installer
 pnpm package:store  # Build the Microsoft Store AppX package
 ```
 
+## Judge quick test
+
+The latest Windows portable build is available from the [GitHub Releases page](https://github.com/nbobby07/emberflame-studio/releases/latest). Download the `.exe`, launch it, and open any local Git repository with at least one commit. No Node.js, pnpm, or source rebuild is required.
+
+For a quick walkthrough, add a Project Files node, a Build Brief node, and an Agent node. Connect the green context ports, configure an installed agent CLI, and run the workflow. Git, agent CLIs, and GitHub CLI are optional dependencies for the features that use them.
+
 ## Architecture
 
 ```mermaid

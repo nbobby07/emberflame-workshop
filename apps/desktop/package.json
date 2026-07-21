@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "package:win": "electron-vite build && electron-builder --win nsis --x64",
+    "package:portable": "electron-vite build && electron-builder --win portable --x64",
     "package:store": "electron-vite build && electron-builder --win appx --x64"
   },
   "dependencies": {

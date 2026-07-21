@@ -10,6 +10,7 @@
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
     "package:win": "pnpm --filter @studio/desktop package:win",
+    "package:portable": "pnpm --filter @studio/desktop package:portable",
     "package:store": "pnpm --filter @studio/desktop package:store"
   },
   "devDependencies": {
