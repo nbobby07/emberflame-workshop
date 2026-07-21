@@ -1,6 +1,6 @@
 {
   "name": "@workshop/desktop",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A local-first spatial workspace for coding agents, workflows, terminals, previews, and Git publishing.",
   "author": "Emberframe Software",
   "private": true,
@@ -41,16 +41,16 @@
     "vitest": "^4.1.10"
   },
   "build": {
-    "appId": "dev.workshop.desktop",
-    "productName": "Workshop",
+    "appId": "software.emberframe.workshop",
+    "productName": "Emberframe Workshop",
     "directories": { "output": "release" },
     "files": ["out/**/*", "package.json"],
     "asarUnpack": ["**/*.node", "**/node-pty/build/Release/**/*"],
     "npmRebuild": false,
     "win": {
       "target": ["nsis"],
-      "icon": "build/icon.png",
-      "artifactName": "Workshop-${version}-x64.${ext}"
+      "icon": "build/icon.ico",
+      "artifactName": "Emberframe-Workshop-${version}-x64.${ext}"
     },
     "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true },
     "appx": {

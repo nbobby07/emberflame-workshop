@@ -10,3 +10,4 @@ Thumbs.db
 
 # Local Store capture that contains a developer machine path.
 apps/desktop/store-assets/screenshots/01-welcome.png
+apps/desktop/appx-inspect/

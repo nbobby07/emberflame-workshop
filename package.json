@@ -14,6 +14,7 @@
   },
   "devDependencies": {
     "@types/node": "^24.10.0",
+    "png-to-ico": "^3.0.2",
     "typescript": "^7.0.2"
   }
 }
