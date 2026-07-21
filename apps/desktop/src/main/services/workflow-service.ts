@@ -3,11 +3,11 @@ import { existsSync } from 'node:fs'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { delimiter, extname, isAbsolute, join } from 'node:path'
 import type { BrowserWindow } from 'electron'
-import type { ApprovalRequest, CanvasNodeRecord, StepResult, StepRunRecord, WorkflowEvent, WorkflowPreflightCheck, WorkflowPreflightReport, WorkflowRunRecord, WorkspaceRecord } from '@workshop/shared'
+import type { ApprovalRequest, CanvasNodeRecord, StepResult, StepRunRecord, WorkflowEvent, WorkflowPreflightCheck, WorkflowPreflightReport, WorkflowRunRecord, WorkspaceRecord } from '@studio/shared'
 import { randomUUID } from 'node:crypto'
-import { validateWorkflowGraph } from '@workshop/shared'
+import { validateWorkflowGraph } from '@studio/shared'
 import { GitService } from './git-service'
-import { WorkshopStore } from '../store'
+import { StudioStore } from '../store'
 import { agentInvocation, prepareWorkflowInvocation } from '../agent-invocation'
 import { extractAgentFinalText } from '../agent-output'
 import { buildWorkflowPrompt } from '../workflow-prompt'
@@ -21,7 +21,7 @@ export class WorkflowService {
   private readonly approvalWaiters = new Map<string, ApprovalWaiter>()
 
   constructor(
-    private readonly store: WorkshopStore,
+    private readonly store: StudioStore,
     private readonly git: GitService,
     private readonly logsRoot: string,
     private readonly getWindow: () => BrowserWindow | null

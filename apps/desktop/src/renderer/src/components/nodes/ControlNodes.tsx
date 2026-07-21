@@ -1,6 +1,6 @@
 import type { Node, NodeProps } from '@xyflow/react'
 import { GitMerge, ShieldCheck } from 'lucide-react'
-import type { CanvasNodeRecord } from '@workshop/shared'
+import type { CanvasNodeRecord } from '@studio/shared'
 import { NodeFrame } from '../NodeFrame'
 import { useAppStore } from '../../store'
 

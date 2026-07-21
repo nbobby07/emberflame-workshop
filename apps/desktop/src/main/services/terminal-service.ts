@@ -3,7 +3,7 @@ import { homedir } from 'node:os'
 import { delimiter, join } from 'node:path'
 import { spawn, type IPty } from 'node-pty'
 import type { BrowserWindow } from 'electron'
-import type { AgentModelOption, TerminalPreset, TerminalStart } from '@workshop/shared'
+import type { AgentModelOption, TerminalPreset, TerminalStart } from '@studio/shared'
 
 export class TerminalService {
   private readonly sessions = new Map<string, IPty>()

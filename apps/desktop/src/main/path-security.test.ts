@@ -9,7 +9,7 @@ afterEach(() => { for (const root of roots.splice(0)) rmSync(root, { recursive: 
 
 describe('assertInside', () => {
   it('accepts descendants of the project root', () => {
-    const root = mkdtempSync(join(tmpdir(), 'workshop-path-'))
+    const root = mkdtempSync(join(tmpdir(), 'studio-path-'))
     roots.push(root)
     mkdirSync(join(root, 'src'))
     writeFileSync(join(root, 'src', 'index.ts'), '')
@@ -17,7 +17,7 @@ describe('assertInside', () => {
   })
 
   it('rejects traversal outside the project root', () => {
-    const root = mkdtempSync(join(tmpdir(), 'workshop-path-'))
+    const root = mkdtempSync(join(tmpdir(), 'studio-path-'))
     roots.push(root)
     expect(() => assertInside(root, '..')).toThrow('Path escapes the project root')
   })

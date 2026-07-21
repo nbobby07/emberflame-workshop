@@ -1,7 +1,7 @@
 import { readdir } from 'node:fs/promises'
 import { join, relative } from 'node:path'
 import { shell } from 'electron'
-import type { FileEntry } from '@workshop/shared'
+import type { FileEntry } from '@studio/shared'
 import { assertInside } from '../path-security'
 
 export class FileService {

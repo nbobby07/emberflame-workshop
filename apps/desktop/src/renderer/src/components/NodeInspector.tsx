@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Bot, FileCode2, GitMerge, Link2, Settings2, TerminalSquare, X } from 'lucide-react'
-import type { AgentModelOption, CanvasNodeRecord } from '@workshop/shared'
+import type { AgentModelOption, CanvasNodeRecord } from '@studio/shared'
 import { useAppStore } from '../store'
 import type { RunFeedEntry } from '../run-feed'
 
@@ -21,7 +21,7 @@ export function NodeInspector({ node, onClose }: { node: CanvasNodeRecord; onClo
   useEffect(() => {
     if (node.kind !== 'agent') { setModels([]); return }
     let current = true
-    void window.workshop.terminal.detectModels(node.config.preset).then((options) => { if (current) setModels(options) }).catch(() => { if (current) setModels([]) })
+    void window.studio.terminal.detectModels(node.config.preset).then((options) => { if (current) setModels(options) }).catch(() => { if (current) setModels([]) })
     return () => { current = false }
   }, [node.id, node.kind === 'agent' ? node.config.preset : ''])
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { StepResult, WorkspaceRecord } from '@workshop/shared'
+import type { StepResult, WorkspaceRecord } from '@studio/shared'
 import { buildWorkflowPrompt } from './workflow-prompt'
 
 describe('buildWorkflowPrompt', () => {

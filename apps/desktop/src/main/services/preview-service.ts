@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { createConnection } from 'node:net'
 import { join } from 'node:path'
 import type { BrowserWindow } from 'electron'
-import type { PreviewState } from '@workshop/shared'
+import type { PreviewState } from '@studio/shared'
 
 type PreviewProcess = { child: ChildProcess; input: { nodeId: string; cwd: string; command: string; preferredPort?: number | null }; state: PreviewState }
 

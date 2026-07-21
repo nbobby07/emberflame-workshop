@@ -1,6 +1,6 @@
 import type { PropsWithChildren } from 'react'
 import { Handle, NodeResizer, Position, useNodeId, useStore } from '@xyflow/react'
-import type { EdgeKind, NodeKind } from '@workshop/shared'
+import type { EdgeKind, NodeKind } from '@studio/shared'
 import { useAppStore, type AgentRunStatus } from '../store'
 
 const accent: Record<NodeKind, string> = {
@@ -24,7 +24,7 @@ export function NodeFrame({ title, kind, selected, compact = false, status = 'id
     if (nodeId) connectPort({ nodeId, handleId, direction, kind: edgeKind })
   }
 
-  return <div className={`workshop-node semantic-${semanticLevel} status-${status} ${compact ? 'compact-node' : ''} ${selected ? 'selected-node' : ''}`} style={{ '--accent': accent[kind] } as React.CSSProperties}>
+  return <div className={`studio-node semantic-${semanticLevel} status-${status} ${compact ? 'compact-node' : ''} ${selected ? 'selected-node' : ''}`} style={{ '--accent': accent[kind] } as React.CSSProperties}>
     <NodeResizer minWidth={compact ? 180 : 260} minHeight={compact ? 100 : 180} isVisible={selected && semanticLevel === 'full'} lineClassName="node-resize-line" handleClassName="node-resize-handle" />
     <Handle type="target" position={Position.Left} id="control-in" className={portClass('control-in', 'target', 'control')} style={{ top: '42%' }} title="Control input — click or drag" aria-label="Control input" onClick={(event) => { event.stopPropagation(); clickPort('control-in', 'target', 'control') }} />
     <Handle type="target" position={Position.Left} id="context-in" className={portClass('context-in', 'target', 'context')} style={{ top: '62%' }} title="Context input — click or drag" aria-label="Context input" onClick={(event) => { event.stopPropagation(); clickPort('context-in', 'target', 'context') }} />

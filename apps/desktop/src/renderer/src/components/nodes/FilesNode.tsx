@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { Node, NodeProps } from '@xyflow/react'
 import { ChevronLeft, File, Folder, FolderOpen, RefreshCw } from 'lucide-react'
-import type { CanvasNodeRecord, FileEntry } from '@workshop/shared'
+import type { CanvasNodeRecord, FileEntry } from '@studio/shared'
 import { NodeFrame } from '../NodeFrame'
 import { useAppStore } from '../../store'
 
@@ -28,7 +28,7 @@ export function FilesNode({ data, selected }: NodeProps<FilesFlowNode>): React.J
   useEffect(() => {
     let disposed = false
     const load = (): void => {
-      void window.workshop.files.list({ workspaceId: workspace.id, runId }, path)
+      void window.studio.files.list({ workspaceId: workspace.id, runId }, path)
         .then((next) => { if (!disposed) { setEntries(next); setError('') } })
         .catch((reason) => { if (!disposed) setError(String(reason)) })
     }
@@ -72,7 +72,7 @@ export function FilesNode({ data, selected }: NodeProps<FilesFlowNode>): React.J
     <div className="file-list">
       {error && <span className="inline-error">{error}</span>}
       {entries.map((entry) => <div className={`file-row ${record.config.selectedPaths.includes(entry.relativePath) ? 'attached' : ''}`} key={entry.path}>
-        <button className="file-open" onDoubleClick={() => entry.kind === 'directory' ? setPath(entry.relativePath) : void window.workshop.files.reveal({ workspaceId: workspace.id, runId }, entry.relativePath)}>
+        <button className="file-open" onDoubleClick={() => entry.kind === 'directory' ? setPath(entry.relativePath) : void window.studio.files.reveal({ workspaceId: workspace.id, runId }, entry.relativePath)}>
           {entry.kind === 'directory' ? <Folder size={15} /> : <File size={15} />}<span>{entry.name}</span>
         </button>
         {entry.kind === 'file' && <button className="attach-button" onClick={() => toggle(entry.relativePath)}>{record.config.selectedPaths.includes(entry.relativePath) ? '×' : '+'}</button>}

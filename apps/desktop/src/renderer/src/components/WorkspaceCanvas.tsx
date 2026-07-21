@@ -3,7 +3,7 @@ import {
   applyEdgeChanges, applyNodeChanges, Background, BackgroundVariant, ConnectionMode, Controls, getSmoothStepPath, MiniMap, ReactFlow, type Connection, type ConnectionLineComponentProps, type Edge, type EdgeChange, type Node, type NodeChange, type ReactFlowInstance, type Viewport
 } from '@xyflow/react'
 import { FileText, FolderOpen, FolderTree, GitBranch, GitMerge, LayoutTemplate, MonitorPlay, Play, ShieldCheck, Square, TerminalSquare, Workflow } from 'lucide-react'
-import type { CanvasEdgeRecord, CanvasNodeRecord, EdgeKind, NodeKind, WorkflowPreflightReport } from '@workshop/shared'
+import type { CanvasEdgeRecord, CanvasNodeRecord, EdgeKind, NodeKind, WorkflowPreflightReport } from '@studio/shared'
 import { useAppStore } from '../store'
 import { AgentNode } from './nodes/AgentNode'
 import { PreviewNode } from './nodes/PreviewNode'
@@ -125,7 +125,7 @@ export function WorkspaceCanvas(): React.JSX.Element {
     setPreflightError('')
     try {
       await save()
-      setPreflight(await window.workshop.workflow.preflight(workspace.id))
+      setPreflight(await window.studio.workflow.preflight(workspace.id))
     } catch (reason) { setPreflightError(reason instanceof Error ? reason.message : String(reason)) }
     finally { setCheckingPreflight(false) }
   }
@@ -163,7 +163,7 @@ export function WorkspaceCanvas(): React.JSX.Element {
 
   return <main className="workspace-shell">
     <header className="app-header">
-      <div className="workspace-identity"><span className="logo-tile"><Workflow size={16} /></span><strong>Workshop</strong><i /><span>{workspace.name}</span></div>
+      <div className="workspace-identity"><span className="logo-tile"><Workflow size={16} /></span><strong>Studio</strong><i /><span>{workspace.name}</span></div>
       <div className="header-actions">
         <span className={`save-indicator ${saveState}`}>{saveState === 'saving' ? 'Saving…' : saveState === 'dirty' ? 'Unsaved' : 'Saved'}</span>
         <button className="ghost-button" onClick={() => void chooseWorkspace()}><FolderOpen size={15} /> Open</button>

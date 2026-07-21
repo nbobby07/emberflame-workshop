@@ -1,5 +1,5 @@
 import { MarkerType, type Edge, type Node } from '@xyflow/react'
-import type { CanvasEdgeRecord, CanvasNodeRecord } from '@workshop/shared'
+import type { CanvasEdgeRecord, CanvasNodeRecord } from '@studio/shared'
 
 export function toFlowNode(record: CanvasNodeRecord): Node {
   const width = record.size.width

@@ -1,7 +1,7 @@
 import { contextBridge, ipcRenderer } from 'electron'
-import type { ApprovalRequest, CanvasEdgeRecord, CanvasNodeRecord, SaveWorkspaceInput, TerminalOutput, TerminalStart, WorkflowEvent, WorkshopApi } from '@workshop/shared'
+import type { ApprovalRequest, CanvasEdgeRecord, CanvasNodeRecord, SaveWorkspaceInput, TerminalOutput, TerminalStart, WorkflowEvent, StudioApi } from '@studio/shared'
 
-const api: WorkshopApi = {
+const api: StudioApi = {
   workspace: {
     chooseProject: () => ipcRenderer.invoke('workspace:chooseProject'),
     create: (projectRoot) => ipcRenderer.invoke('workspace:create', projectRoot),
@@ -59,4 +59,4 @@ function subscribe<T>(channel: string, callback: (event: T) => void): () => void
   return () => ipcRenderer.removeListener(channel, listener)
 }
 
-contextBridge.exposeInMainWorld('workshop', api)
+contextBridge.exposeInMainWorld('studio', api)

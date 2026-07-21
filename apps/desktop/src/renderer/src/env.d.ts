@@ -1,7 +1,7 @@
-import type { WorkshopApi } from '@workshop/shared'
+import type { StudioApi } from '@studio/shared'
 
 declare global {
-  interface Window { workshop: WorkshopApi }
+  interface Window { studio: StudioApi }
 }
 
 export {}

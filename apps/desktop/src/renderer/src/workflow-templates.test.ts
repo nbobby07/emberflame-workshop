@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { validateWorkflowGraph } from '@workshop/shared'
+import { validateWorkflowGraph } from '@studio/shared'
 import { createWorkflowTemplate, WORKFLOW_TEMPLATES } from './workflow-templates'
 
 describe('workflow templates', () => {

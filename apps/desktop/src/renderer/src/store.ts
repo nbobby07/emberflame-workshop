@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import type { ApprovalRequest, CanvasEdgeRecord, CanvasNodeRecord, EdgeKind, PreviewState, StepRunRecord, TerminalPreset, WorkflowEvent, WorkflowRunRecord, WorkspaceRecord, WorkspaceSummary } from '@workshop/shared'
+import type { ApprovalRequest, CanvasEdgeRecord, CanvasNodeRecord, EdgeKind, PreviewState, StepRunRecord, TerminalPreset, WorkflowEvent, WorkflowRunRecord, WorkspaceRecord, WorkspaceSummary } from '@studio/shared'
 import { consumeRunStream, flushRunStream, runFeedFromTranscript, type RunFeedEntry } from './run-feed'
 
 export type AgentRunStatus = 'idle' | 'queued' | 'running' | 'awaiting-approval' | 'completed' | 'failed' | 'cancelled' | 'interrupted' | 'blocked' | 'skipped'
@@ -65,12 +65,12 @@ export const useAppStore = create<AppState>((set, get) => ({
   saveState: 'saved',
 
   async initialize() {
-    const [recents, presets] = await Promise.all([window.workshop.workspace.list(), window.workshop.terminal.detectPresets()])
+    const [recents, presets] = await Promise.all([window.studio.workspace.list(), window.studio.terminal.detectPresets()])
     set({ recents, presets })
     if (!subscriptionsReady) {
       subscriptionsReady = true
-      window.workshop.preview.onState((preview) => set((state) => ({ previews: { ...state.previews, [preview.nodeId]: preview } })))
-      window.workshop.workflow.onEvent((event) => {
+      window.studio.preview.onState((preview) => set((state) => ({ previews: { ...state.previews, [preview.nodeId]: preview } })))
+      window.studio.workflow.onEvent((event) => {
         set((state) => {
           const nextStatus = event.type === 'run.completed' ? 'completed' : event.type === 'run.failed' ? 'failed' : event.type === 'run.cancelled' ? 'cancelled' : event.type === 'run.started' || event.type === 'run.resumed' ? 'running' : null
           const runFeed = { ...(state.runFeed ?? {}) }
@@ -125,7 +125,7 @@ export const useAppStore = create<AppState>((set, get) => ({
           set((state) => ({ approvals: state.approvals.filter((item) => item.id !== requestId) }))
         }
         if (event.type === 'step.completed' || event.type === 'step.failed' || event.type === 'step.cancelled') {
-          void window.workshop.workflow.listStepRuns(event.runId).then((steps) => {
+          void window.studio.workflow.listStepRuns(event.runId).then((steps) => {
             if (get().activeRun?.id === event.runId) set({ stepRuns: steps })
           })
         }
@@ -136,12 +136,12 @@ export const useAppStore = create<AppState>((set, get) => ({
   async chooseWorkspace() {
     set({ busy: true, error: null })
     try {
-      const root = await window.workshop.workspace.chooseProject()
+      const root = await window.studio.workspace.chooseProject()
       if (!root) return
-      const workspace = await window.workshop.workspace.create(root)
-      const runs = await window.workshop.workflow.listRuns(workspace.id)
+      const workspace = await window.studio.workspace.create(root)
+      const runs = await window.studio.workflow.listRuns(workspace.id)
       const activeRun = runs[0] ?? null
-      const [approvals, stepRuns] = activeRun ? await Promise.all([window.workshop.workflow.listApprovals(activeRun.id), window.workshop.workflow.listStepRuns(activeRun.id)]) : [[], []]
+      const [approvals, stepRuns] = activeRun ? await Promise.all([window.studio.workflow.listApprovals(activeRun.id), window.studio.workflow.listStepRuns(activeRun.id)]) : [[], []]
       set({ workspace, workflowEvents: [], activeRun, approvals: approvals.filter((item) => item.status === 'pending'), stepRuns, runFeed: feedsFromSteps(stepRuns), runOutputBuffers: {}, nodeRunStatus: statusesFromSteps(stepRuns), invalidNodeIds: [], pendingPort: null, workspaceScope: activeRun ? 'run' : 'project', saveState: 'saved' })
     } catch (error) { set({ error: errorMessage(error) }) }
     finally { set({ busy: false }) }
@@ -150,10 +150,10 @@ export const useAppStore = create<AppState>((set, get) => ({
   async openWorkspace(id) {
     set({ busy: true, error: null })
     try {
-      const workspace = await window.workshop.workspace.load(id)
-      const runs = await window.workshop.workflow.listRuns(workspace.id)
+      const workspace = await window.studio.workspace.load(id)
+      const runs = await window.studio.workflow.listRuns(workspace.id)
       const activeRun = runs[0] ?? null
-      const [approvals, stepRuns] = activeRun ? await Promise.all([window.workshop.workflow.listApprovals(activeRun.id), window.workshop.workflow.listStepRuns(activeRun.id)]) : [[], []]
+      const [approvals, stepRuns] = activeRun ? await Promise.all([window.studio.workflow.listApprovals(activeRun.id), window.studio.workflow.listStepRuns(activeRun.id)]) : [[], []]
       set({ workspace, workflowEvents: [], activeRun, approvals: approvals.filter((item) => item.status === 'pending'), stepRuns, runFeed: feedsFromSteps(stepRuns), runOutputBuffers: {}, nodeRunStatus: statusesFromSteps(stepRuns), invalidNodeIds: [], pendingPort: null, workspaceScope: activeRun ? 'run' : 'project', saveState: 'saved' })
     } catch (error) { set({ error: errorMessage(error) }) }
     finally { set({ busy: false }) }
@@ -208,7 +208,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     if (!workspace || get().saveState === 'saving') return
     set({ saveState: 'saving' })
     try {
-      const saved = await window.workshop.workspace.save(workspace)
+      const saved = await window.studio.workspace.save(workspace)
       set({ workspace: saved, saveState: 'saved' })
     } catch (error) { set({ error: errorMessage(error), saveState: 'dirty' }) }
   },
@@ -219,7 +219,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     set({ busy: true, error: null, invalidNodeIds: [] })
     try {
       await get().save()
-      const validation = await window.workshop.workflow.validate(workspace.nodes, workspace.edges)
+      const validation = await window.studio.workflow.validate(workspace.nodes, workspace.edges)
       if (!validation.valid) {
         const invalidNodeIds = workspace.nodes.filter((node) => node.kind === 'agent' && validation.errors.some((error) => error.startsWith(node.title))).map((node) => node.id)
         set({ error: `Workflow needs attention:\n${validation.errors.join('\n')}`, invalidNodeIds })
@@ -229,8 +229,8 @@ export const useAppStore = create<AppState>((set, get) => ({
         workflowEvents: [], approvals: [], stepRuns: [], runFeed: {}, runOutputBuffers: {},
         nodeRunStatus: Object.fromEntries(workspace.nodes.filter((node) => node.kind === 'agent').map((node) => [node.id, 'queued' as const]))
       })
-      const startedRun = await window.workshop.workflow.start(workspace.id, allowDirty)
-      const currentRun = (await window.workshop.workflow.listRuns(workspace.id)).find((run) => run.id === startedRun.id) ?? startedRun
+      const startedRun = await window.studio.workflow.start(workspace.id, allowDirty)
+      const currentRun = (await window.studio.workflow.listRuns(workspace.id)).find((run) => run.id === startedRun.id) ?? startedRun
       set({ activeRun: currentRun, workspaceScope: 'run' })
     } catch (error) { set({ error: errorMessage(error) }) }
     finally { set({ busy: false }) }
@@ -241,14 +241,14 @@ export const useAppStore = create<AppState>((set, get) => ({
     if (!run) return
     set({ busy: true, error: null })
     try {
-      await window.workshop.workflow.cancel(run.id)
+      await window.studio.workflow.cancel(run.id)
       set({ activeRun: { ...run, status: 'cancelled', finishedAt: new Date().toISOString() } })
     } catch (error) { set({ error: errorMessage(error) }) }
     finally { set({ busy: false }) }
   },
 
   async resolveApproval(id, approved) {
-    try { await window.workshop.workflow.resolveApproval(id, approved) }
+    try { await window.studio.workflow.resolveApproval(id, approved) }
     catch (error) { set({ error: errorMessage(error) }) }
   },
   async retryNode(nodeId) {
@@ -256,8 +256,8 @@ export const useAppStore = create<AppState>((set, get) => ({
     if (!run) return
     set((state) => ({ busy: true, error: null, nodeRunStatus: { ...state.nodeRunStatus, [nodeId]: 'queued' } }))
     try {
-      await window.workshop.workflow.retry(run.id, nodeId)
-      const currentRun = (await window.workshop.workflow.listRuns(run.workspaceId)).find((candidate) => candidate.id === run.id) ?? run
+      await window.studio.workflow.retry(run.id, nodeId)
+      const currentRun = (await window.studio.workflow.listRuns(run.workspaceId)).find((candidate) => candidate.id === run.id) ?? run
       set({ activeRun: currentRun })
     } catch (error) {
       set((state) => ({ error: errorMessage(error), nodeRunStatus: { ...state.nodeRunStatus, [nodeId]: 'failed' } }))

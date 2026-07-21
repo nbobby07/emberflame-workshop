@@ -1,4 +1,4 @@
-import type { CanvasNodeRecord, StepResult, WorkspaceRecord } from '@workshop/shared'
+import type { CanvasNodeRecord, StepResult, WorkspaceRecord } from '@studio/shared'
 
 type AgentNode = Extract<CanvasNodeRecord, { kind: 'agent' }>
 
@@ -47,5 +47,5 @@ function resultEnvelope(title: string, result: StepResult): string {
 
 function bounded(value: string, limit: number): string {
   const text = value.trim()
-  return text.length <= limit ? text : `${text.slice(0, limit)}\n[…truncated by Workshop…]`
+  return text.length <= limit ? text : `${text.slice(0, limit)}\n[…truncated by Studio…]`
 }

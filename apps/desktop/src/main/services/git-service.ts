@@ -2,13 +2,13 @@ import { execFile } from 'node:child_process'
 import { mkdir } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { promisify } from 'node:util'
-import type { WorkflowRunRecord } from '@workshop/shared'
-import { WorkshopStore } from '../store'
+import type { WorkflowRunRecord } from '@studio/shared'
+import { StudioStore } from '../store'
 
 const execFileAsync = promisify(execFile)
 
 export class GitService {
-  constructor(private readonly store: WorkshopStore, private readonly worktreeRoot: string) {}
+  constructor(private readonly store: StudioStore, private readonly worktreeRoot: string) {}
 
   async status(projectRoot: string): Promise<{ clean: boolean; branch: string; files: string[] }> {
     await this.assertRepository(projectRoot)
@@ -33,7 +33,7 @@ export class GitService {
     const baseCommit = await this.head(projectRoot)
     const date = new Date().toISOString().slice(0, 10).replaceAll('-', '')
     const slug = workspaceName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 28) || 'run'
-    const branch = `workshop/${date}-${slug}-${runId.slice(0, 8)}`
+    const branch = `studio/${date}-${slug}-${runId.slice(0, 8)}`
     const worktreePath = join(this.worktreeRoot, runId)
     await mkdir(dirname(worktreePath), { recursive: true })
     await this.git(projectRoot, ['worktree', 'add', '-b', branch, worktreePath, baseCommit])

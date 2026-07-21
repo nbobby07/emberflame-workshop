@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import type { WorkspaceRecord } from '@workshop/shared'
+import type { WorkspaceRecord } from '@studio/shared'
 import { useAppStore } from './store'
 
 const workspace = (): WorkspaceRecord => ({

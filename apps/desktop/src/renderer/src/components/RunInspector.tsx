@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { CheckCircle2, ChevronDown, ChevronUp, Circle, Clock3, FileTerminal, RotateCcw, ShieldCheck, TriangleAlert } from 'lucide-react'
-import type { CanvasEdgeRecord, CanvasNodeRecord } from '@workshop/shared'
+import type { CanvasEdgeRecord, CanvasNodeRecord } from '@studio/shared'
 import { useAppStore } from '../store'
 
 export function RunInspector({ sidePanelOpen = false, onFocusNode }: { sidePanelOpen?: boolean; onFocusNode?: (nodeId: string) => void }): React.JSX.Element | null {
@@ -48,7 +48,7 @@ export function RunInspector({ sidePanelOpen = false, onFocusNode }: { sidePanel
     {expanded && <>
       {run && <div className="run-metadata">
         <span><Clock3 size={13} /> {elapsed}</span><span title={run.branch}>{run.branch}</span>
-        <button onClick={() => void window.workshop.workflow.openRunTerminal(run.id)}><FileTerminal size={14} /> Open worktree terminal</button>
+        <button onClick={() => void window.studio.workflow.openRunTerminal(run.id)}><FileTerminal size={14} /> Open worktree terminal</button>
       </div>}
       <div className="run-timeline">
         {agents.map((node) => {

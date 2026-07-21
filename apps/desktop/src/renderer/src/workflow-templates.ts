@@ -1,4 +1,4 @@
-import type { CanvasEdgeRecord, CanvasNodeRecord, WorkspaceRecord } from '@workshop/shared'
+import type { CanvasEdgeRecord, CanvasNodeRecord, WorkspaceRecord } from '@studio/shared'
 
 export type WorkflowTemplateId = 'saas' | 'bug-fix' | 'feature' | 'landing-page' | 'statusnest'
 export type WorkflowTemplate = { id: WorkflowTemplateId; name: string; description: string; agents: number }

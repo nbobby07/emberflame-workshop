@@ -8,13 +8,13 @@ export function PublishPanel({ onClose }: { onClose: () => void }): React.JSX.El
   const [files, setFiles] = useState<string[]>([])
   const [selectedFiles, setSelectedFiles] = useState<string[]>([])
   const [diff, setDiff] = useState('')
-  const [message, setMessage] = useState('Workshop workflow changes')
+  const [message, setMessage] = useState('Studio workflow changes')
   const [result, setResult] = useState('')
   const [busy, setBusy] = useState(false)
 
   const refresh = useCallback(async (): Promise<void> => {
     if (!run) return
-    const [nextDiff, changed] = await Promise.all([window.workshop.git.diff(run.id), window.workshop.git.runChangedFiles(run.id)])
+    const [nextDiff, changed] = await Promise.all([window.studio.git.diff(run.id), window.studio.git.runChangedFiles(run.id)])
     setDiff(nextDiff)
     setFiles(changed)
     setSelectedFiles((current) => current.length ? current.filter((path) => changed.includes(path)) : changed)
@@ -25,19 +25,19 @@ export function PublishPanel({ onClose }: { onClose: () => void }): React.JSX.El
   const commit = async (): Promise<void> => {
     if (!run) return
     setBusy(true)
-    try { await window.workshop.git.commit(run.id, message, selectedFiles); setResult('Selected files committed on the isolated run branch.'); await refresh() }
+    try { await window.studio.git.commit(run.id, message, selectedFiles); setResult('Selected files committed on the isolated run branch.'); await refresh() }
     catch (error) { setResult(String(error)) } finally { setBusy(false) }
   }
   const apply = async (): Promise<void> => {
     if (!run) return
     setBusy(true)
-    try { await window.workshop.git.applyLocally(run.id); setResult(`Merged committed run changes into ${workspace.name}. Uncommitted run files remain preserved in the worktree.`) }
+    try { await window.studio.git.applyLocally(run.id); setResult(`Merged committed run changes into ${workspace.name}. Uncommitted run files remain preserved in the worktree.`) }
     catch (error) { setResult(String(error)) } finally { setBusy(false) }
   }
   const pr = async (): Promise<void> => {
     if (!run) return
     setBusy(true)
-    try { setResult(await window.workshop.git.pushAndCreateDraftPr(run.id, message, `Created from Workshop run ${run.id}.`)) }
+    try { setResult(await window.studio.git.pushAndCreateDraftPr(run.id, message, `Created from Studio run ${run.id}.`)) }
     catch (error) { setResult(String(error)) } finally { setBusy(false) }
   }
 

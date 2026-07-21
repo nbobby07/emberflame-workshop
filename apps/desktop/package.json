@@ -1,5 +1,5 @@
 {
-  "name": "@workshop/desktop",
+  "name": "@studio/desktop",
   "version": "0.1.1",
   "description": "A local-first spatial workspace for coding agents, workflows, terminals, previews, and Git publishing.",
   "author": "Emberframe Software",
@@ -15,7 +15,7 @@
     "package:store": "electron-vite build && electron-builder --win appx --x64"
   },
   "dependencies": {
-    "@workshop/shared": "workspace:*",
+    "@studio/shared": "workspace:*",
     "@electron-toolkit/utils": "^4.0.0",
     "@xterm/addon-fit": "^0.11.0",
     "@xterm/xterm": "^6.0.0",
@@ -41,8 +41,8 @@
     "vitest": "^4.1.10"
   },
   "build": {
-    "appId": "software.emberframe.workshop",
-    "productName": "Emberframe Workshop",
+    "appId": "software.emberframe.studio",
+    "productName": "Emberframe Studio",
     "directories": { "output": "release" },
     "files": ["out/**/*", "package.json"],
     "asarUnpack": ["**/*.node", "**/node-pty/build/Release/**/*"],
@@ -50,18 +50,18 @@
     "win": {
       "target": ["nsis"],
       "icon": "build/icon.ico",
-      "artifactName": "Emberframe-Workshop-${version}-x64.${ext}"
+      "artifactName": "Emberframe-Studio-${version}-x64.${ext}"
     },
     "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true },
     "appx": {
-      "applicationId": "Workshop",
+      "applicationId": "Studio",
       "identityName": "EmberframeSoftware.EmberframeWorkshop",
       "publisher": "CN=EA00FA65-64E4-4284-B0AA-C490451C960A",
       "publisherDisplayName": "Emberframe Software",
-      "displayName": "Emberframe Workshop",
+      "displayName": "Emberframe Studio",
       "languages": ["en-US"],
       "backgroundColor": "#0b1118",
-      "artifactName": "Emberframe-Workshop-${version}-${arch}.${ext}"
+      "artifactName": "Emberframe-Studio-${version}-${arch}.${ext}"
     }
   }
 }

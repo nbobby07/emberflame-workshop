@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="apps/desktop/store-assets/logos/Emberframe-Workshop-Super-Hero-1920x1080.png" alt="Emberframe Workshop — Build software with agents on a spatial canvas" width="100%" />
+<img src="apps/desktop/store-assets/logos/Emberframe-Studio-Super-Hero-1920x1080.png" alt="Emberframe Studio — Build software with agents on a spatial canvas" width="100%" />
 
-# Emberframe Workshop
+# Emberframe Studio
 
 ### Build software with AI agents on a spatial canvas.
 
@@ -12,7 +12,7 @@
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=101820)](https://react.dev/)
 [![Local First](https://img.shields.io/badge/local--first-your%20machine-F97316)](#local-first-by-design)
 
-**Emberframe Workshop is a Windows-first, local-first desktop environment for orchestrating coding agents, project context, live previews, approvals, and Git workflows on one persistent canvas.**
+**Emberframe Studio is a Windows-first, local-first desktop environment for orchestrating coding agents, project context, live previews, approvals, and Git workflows on one persistent canvas.**
 
 [Features](#what-you-can-do) · [How it works](#how-it-works) · [Quick start](#quick-start) · [Architecture](#architecture) · [Microsoft Store](https://apps.microsoft.com/detail/9PH93K461N3X)
 
@@ -27,7 +27,7 @@ Move beyond one agent in one chat. Arrange the development process visually, con
 <table>
   <tr>
     <td width="50%"><img src="apps/desktop/store-assets/screenshots/02-spatial-workflow.png" alt="A completed multi-agent workflow on the Emberframe spatial canvas" /></td>
-    <td width="50%"><img src="apps/desktop/store-assets/screenshots/03-workflow-templates.png" alt="Reusable workflow templates in Emberframe Workshop" /></td>
+    <td width="50%"><img src="apps/desktop/store-assets/screenshots/03-workflow-templates.png" alt="Reusable workflow templates in Emberframe Studio" /></td>
   </tr>
   <tr>
     <td align="center"><strong>Spatial workflows</strong><br/>Branch, join, approve, and monitor work visually.</td>
@@ -81,10 +81,10 @@ flowchart LR
     class Approval gate;
 ```
 
-1. **Open a Git repository.** Workshop creates a persistent canvas for it.
+1. **Open a Git repository.** Studio creates a persistent canvas for it.
 2. **Add nodes.** Combine agents, project files, build briefs, previews, joins, and approvals.
 3. **Connect the workflow.** Control edges define execution order; context edges pass bounded inputs.
-4. **Run safely.** Workshop creates an isolated Git worktree and schedules reachable agents.
+4. **Run safely.** Studio creates an isolated Git worktree and schedules reachable agents.
 5. **Review and publish.** Inspect results and diffs before approving any merge, push, or pull request.
 
 ## Quick start
@@ -99,8 +99,8 @@ flowchart LR
 ### Run from source
 
 ```powershell
-git clone https://github.com/nbobby07/emberflame-workshop.git
-cd emberflame-workshop
+git clone https://github.com/nbobby07/emberflame-studio.git
+cd emberflame-studio
 pnpm install
 pnpm dev
 ```
@@ -156,7 +156,7 @@ packages/shared/    Versioned domain records, schemas, and workflow validation
 ## Local-first by design
 
 - Your repositories and workflow data remain on your machine.
-- Provider credentials are never copied into Workshop; agent CLIs use their existing authentication.
+- Provider credentials are never copied into Studio; agent CLIs use their existing authentication.
 - Interactive terminal scrollback is not persisted by default.
 - Workflow logs are stored locally to provide a run audit trail.
 - Agent changes stay inside an isolated worktree until you explicitly publish them.
@@ -165,7 +165,7 @@ packages/shared/    Versioned domain records, schemas, and workflow validation
 
 ## Project status
 
-Emberframe Workshop is an early Windows release. The core spatial canvas, agent execution, parallel workflows, joins, approvals, Git isolation, live previews, structured output, templates, and recovery flows are working. Expect rapid iteration and occasional rough edges while the product is hardened.
+Emberframe Studio is an early Windows release. The core spatial canvas, agent execution, parallel workflows, joins, approvals, Git isolation, live previews, structured output, templates, and recovery flows are working. Expect rapid iteration and occasional rough edges while the product is hardened.
 
 ### Roadmap
 
@@ -180,7 +180,7 @@ Emberframe Workshop is an early Windows release. The core spatial canvas, agent 
 
 ### How Codex and GPT-5.6 were used
 
-Emberframe Workshop was built collaboratively in **Codex using GPT-5.6 Sol at high reasoning effort**. Codex served as the primary engineering environment throughout the project rather than being used only for isolated code generation.
+Emberframe Studio was built collaboratively in **Codex using GPT-5.6 Sol at high reasoning effort**. Codex served as the primary engineering environment throughout the project rather than being used only for isolated code generation.
 
 GPT-5.6 helped turn the original product concept into a working desktop application by:
 

@@ -58,7 +58,7 @@ describe('Codex run feed', () => {
       type: 'item.completed',
       item: {
         id: 'files-1', type: 'file_change',
-        changes: [{ kind: 'add', path: 'C:\\Users\\Noel\\AppData\\Roaming\\@workshop\\desktop\\worktrees\\cbc7e32c-cdc0-4895-8456-88a1f7265082\\src\\lib\\auth.ts' }]
+        changes: [{ kind: 'add', path: 'C:\\Users\\Noel\\AppData\\Roaming\\@studio\\desktop\\worktrees\\cbc7e32c-cdc0-4895-8456-88a1f7265082\\src\\lib\\auth.ts' }]
       }
     }) + '\n', 'stdout')
 

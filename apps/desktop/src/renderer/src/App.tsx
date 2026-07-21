@@ -12,7 +12,7 @@ export function App(): React.JSX.Element {
     <main className="welcome-shell">
       <div className="brand-mark"><Sparkles size={22} /></div>
       <section className="welcome-card">
-        <span className="eyebrow">LOCAL SPATIAL WORKSHOP</span>
+        <span className="eyebrow">LOCAL SPATIAL STUDIO</span>
         <h1>Build with the whole project in view.</h1>
         <p>Arrange coding agents, live previews, project files, and working notes on one persistent canvas.</p>
         <button className="primary-button" onClick={() => void chooseWorkspace()} disabled={busy}>

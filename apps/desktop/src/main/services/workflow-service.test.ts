@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { ApprovalRequest, StepResult, StepRunRecord } from '@workshop/shared'
+import type { ApprovalRequest, StepResult, StepRunRecord } from '@studio/shared'
 import { buildResumeState } from './workflow-service'
 
 const runId = '00000000-0000-4000-8000-000000000001'

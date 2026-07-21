@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs'
 import { delimiter, extname, isAbsolute, join } from 'node:path'
-import type { PermissionProfile } from '@workshop/shared'
+import type { PermissionProfile } from '@studio/shared'
 
 export type AgentInvocation = { file: string; args: string[]; stdin?: string }
 

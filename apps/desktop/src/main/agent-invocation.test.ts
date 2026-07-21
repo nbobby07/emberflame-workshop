@@ -9,8 +9,8 @@ afterEach(() => { for (const root of roots.splice(0)) rmSync(root, { recursive: 
 
 describe('prepareWorkflowInvocation', () => {
   it('prefers a native Windows executable over an extensionless npm shim', () => {
-    const first = mkdtempSync(join(tmpdir(), 'workshop-command-'))
-    const second = mkdtempSync(join(tmpdir(), 'workshop-command-'))
+    const first = mkdtempSync(join(tmpdir(), 'studio-command-'))
+    const second = mkdtempSync(join(tmpdir(), 'studio-command-'))
     roots.push(first, second)
     writeFileSync(join(first, 'codex'), '#!/bin/sh\n')
     writeFileSync(join(second, 'codex.exe'), '')
@@ -20,7 +20,7 @@ describe('prepareWorkflowInvocation', () => {
   })
 
   it('uses the safe PowerShell npm shim when no native executable exists', () => {
-    const root = mkdtempSync(join(tmpdir(), 'workshop-command-'))
+    const root = mkdtempSync(join(tmpdir(), 'studio-command-'))
     roots.push(root)
     mkdirSync(join(root, 'nested'))
     const shim = join(root, 'codex.ps1')

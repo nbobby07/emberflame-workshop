@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { CanvasNodeRecord } from '@workshop/shared'
+import type { CanvasNodeRecord } from '@studio/shared'
 import { toFlowNode } from './canvas-mappers'
 
 describe('persisted canvas node geometry', () => {

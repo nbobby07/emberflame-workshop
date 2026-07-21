@@ -1,9 +1,9 @@
 import { basename, resolve } from 'node:path'
 import { randomUUID } from 'node:crypto'
 import { dialog, ipcMain, type BrowserWindow, type IpcMainInvokeEvent } from 'electron'
-import { canvasEdgeSchema, canvasNodeSchema, SCHEMA_VERSION, workspaceSchema, type PreviewStart, type PreviewTarget, type SaveWorkspaceInput, type WorkspaceRecord, type WorkspaceTarget } from '@workshop/shared'
+import { canvasEdgeSchema, canvasNodeSchema, SCHEMA_VERSION, workspaceSchema, type PreviewStart, type PreviewTarget, type SaveWorkspaceInput, type WorkspaceRecord, type WorkspaceTarget } from '@studio/shared'
 import { z } from 'zod'
-import { WorkshopStore } from './store'
+import { StudioStore } from './store'
 import { TerminalService } from './services/terminal-service'
 import { PreviewService } from './services/preview-service'
 import { FileService } from './services/file-service'
@@ -13,7 +13,7 @@ import { assertInside } from './path-security'
 import { resolvePreviewCwd, resolveWorkspaceCwd } from './preview-target'
 
 type Services = {
-  store: WorkshopStore
+  store: StudioStore
   terminal: TerminalService
   preview: PreviewService
   files: FileService
@@ -116,7 +116,7 @@ export function registerIpc(services: Services): void {
   handle('git:pushAndCreateDraftPr', (_event, runId: string, title: string, body: string) => services.git.pushAndCreateDraftPr(z.string().uuid().parse(runId), z.string().min(1).max(200).parse(title), z.string().max(20_000).parse(body)))
 }
 
-function createWorkspace(store: WorkshopStore, projectRoot: string): WorkspaceRecord {
+function createWorkspace(store: StudioStore, projectRoot: string): WorkspaceRecord {
   const root = resolve(projectRoot)
   const existing = store.findWorkspaceByRoot(root)
   if (existing) return existing
@@ -134,7 +134,7 @@ function createWorkspace(store: WorkshopStore, projectRoot: string): WorkspaceRe
   return store.saveWorkspace(workspace)
 }
 
-function findWorkspaceForPath(store: WorkshopStore, path: string): WorkspaceRecord {
+function findWorkspaceForPath(store: StudioStore, path: string): WorkspaceRecord {
   const resolved = resolve(path)
   const workspace = store.listWorkspaces().map((summary) => store.loadWorkspace(summary.id)).find((candidate) => {
     try { assertInside(candidate.projectRoot, resolved); return true } catch { return false }

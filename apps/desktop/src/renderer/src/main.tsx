@@ -16,14 +16,14 @@ class RendererErrorBoundary extends React.Component<React.PropsWithChildren, { e
 
   static getDerivedStateFromError(error: Error): { error: Error } { return { error } }
   componentDidCatch(error: Error, info: React.ErrorInfo): void {
-    console.error('Workshop renderer crashed', error, info.componentStack)
+    console.error('Studio renderer crashed', error, info.componentStack)
     this.setState({ componentStack: info.componentStack ?? '' })
   }
 
   render(): React.ReactNode {
     if (!this.state.error) return this.props.children
     return <main className="fatal-error-shell">
-      <section><span>WORKSHOP RECOVERY</span><h1>The interface hit an unexpected error.</h1><p>{this.state.error.message}</p>
+      <section><span>STUDIO RECOVERY</span><h1>The interface hit an unexpected error.</h1><p>{this.state.error.message}</p>
         {this.state.componentStack && <details open><summary>Component trace</summary><pre>{this.state.componentStack}</pre></details>}
         <button onClick={() => window.location.reload()}>Reload workspace</button>
       </section>

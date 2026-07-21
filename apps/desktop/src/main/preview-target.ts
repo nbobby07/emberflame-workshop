@@ -1,6 +1,6 @@
-import { WorkshopStore } from './store'
+import { StudioStore } from './store'
 
-export function resolveWorkspaceCwd(store: WorkshopStore, workspaceId: string, runId?: string | null): string {
+export function resolveWorkspaceCwd(store: StudioStore, workspaceId: string, runId?: string | null): string {
   const workspace = store.loadWorkspace(workspaceId)
   if (!runId) return workspace.projectRoot
   const run = store.loadRun(runId)

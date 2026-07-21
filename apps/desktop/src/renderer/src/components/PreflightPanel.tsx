@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { CheckCircle2, CircleAlert, Play, ShieldCheck, X } from 'lucide-react'
-import type { WorkflowPreflightReport } from '@workshop/shared'
+import type { WorkflowPreflightReport } from '@studio/shared'
 
 export function PreflightPanel({ report, busy, onClose, onStart }: {
   report: WorkflowPreflightReport
@@ -26,7 +26,7 @@ export function PreflightPanel({ report, busy, onClose, onStart }: {
       })}
     </div>
     {dirty && <label className="dirty-consent"><input type="checkbox" checked={allowDirty} onChange={(event) => setAllowDirty(event.target.checked)} /><span><strong>Start from current HEAD anyway</strong><small>Uncommitted project changes stay outside the isolated run.</small></span></label>}
-    <p className="preflight-note"><ShieldCheck size={14} /> Provider authentication is never copied or stored by Workshop; the CLI verifies its existing login when each agent starts.</p>
+    <p className="preflight-note"><ShieldCheck size={14} /> Provider authentication is never copied or stored by Studio; the CLI verifies its existing login when each agent starts.</p>
     <footer><button onClick={onClose}>Cancel</button><button className="primary-button" disabled={busy || !canStart} onClick={() => onStart(allowDirty)}><Play size={14} fill="currentColor" /> Start isolated run</button></footer>
   </aside>
 }

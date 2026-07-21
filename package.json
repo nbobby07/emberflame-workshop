@@ -1,16 +1,16 @@
 {
-  "name": "emberframe-workshop",
+  "name": "emberframe-studio",
   "version": "0.1.0",
   "private": true,
   "description": "A local-first spatial workspace for coding agents, workflows, and live previews.",
   "packageManager": "pnpm@11.9.0",
   "scripts": {
-    "dev": "pnpm --filter @workshop/desktop dev",
-    "build": "pnpm --filter @workshop/desktop build",
+    "dev": "pnpm --filter @studio/desktop dev",
+    "build": "pnpm --filter @studio/desktop build",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
-    "package:win": "pnpm --filter @workshop/desktop package:win",
-    "package:store": "pnpm --filter @workshop/desktop package:store"
+    "package:win": "pnpm --filter @studio/desktop package:win",
+    "package:store": "pnpm --filter @studio/desktop package:store"
   },
   "devDependencies": {
     "@types/node": "^24.10.0",

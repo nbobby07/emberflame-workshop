@@ -168,7 +168,7 @@ export type WorkflowPreflightReport = {
 
 export type SaveWorkspaceInput = Pick<WorkspaceRecord, 'id' | 'name' | 'projectRoot' | 'viewport' | 'nodes' | 'edges' | 'schemaVersion'>
 
-export interface WorkshopApi {
+export interface StudioApi {
   workspace: {
     chooseProject(): Promise<string | null>
     create(projectRoot: string): Promise<WorkspaceRecord>

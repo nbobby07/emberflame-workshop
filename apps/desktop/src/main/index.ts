@@ -1,7 +1,7 @@
 import { app, BrowserWindow, session, shell } from 'electron'
 import { join } from 'node:path'
 import { electronApp, is, optimizer } from '@electron-toolkit/utils'
-import { WorkshopStore } from './store'
+import { StudioStore } from './store'
 import { TerminalService } from './services/terminal-service'
 import { PreviewService } from './services/preview-service'
 import { FileService } from './services/file-service'
@@ -64,13 +64,13 @@ function createWindow(): void {
 }
 
 app.whenReady().then(() => {
-  electronApp.setAppUserModelId('dev.workshop.desktop')
+  electronApp.setAppUserModelId('dev.studio.desktop')
   app.on('browser-window-created', (_, window) => optimizer.watchWindowShortcuts(window))
   session.defaultSession.setPermissionRequestHandler((_webContents, _permission, callback) => callback(false))
   session.defaultSession.setPermissionCheckHandler(() => false)
 
   const getWindow = (): BrowserWindow | null => mainWindow
-  const store = new WorkshopStore(app.getPath('userData'))
+  const store = new StudioStore(app.getPath('userData'))
   terminalService = new TerminalService(getWindow)
   previewService = new PreviewService(getWindow)
   const git = new GitService(store, join(app.getPath('userData'), 'worktrees'))
@@ -80,7 +80,7 @@ app.whenReady().then(() => {
 
   app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow() })
 }).catch((error) => {
-  console.error('Workshop failed to start:', error)
+  console.error('Studio failed to start:', error)
   app.quit()
 })
 

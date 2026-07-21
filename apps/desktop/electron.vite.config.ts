@@ -9,7 +9,7 @@ process.env.ELECTRON_EXEC_PATH = require('electron') as string
 process.env.NODE_OPTIONS = [process.env.NODE_OPTIONS, '--disable-warning=ExperimentalWarning'].filter(Boolean).join(' ')
 
 export default defineConfig({
-  main: { plugins: [externalizeDepsPlugin({ exclude: ['@workshop/shared'] })] },
+  main: { plugins: [externalizeDepsPlugin({ exclude: ['@studio/shared'] })] },
   preload: {
     plugins: [externalizeDepsPlugin()],
     build: { rollupOptions: { external: ['electron'], output: { format: 'cjs', entryFileNames: '[name].cjs' } } }

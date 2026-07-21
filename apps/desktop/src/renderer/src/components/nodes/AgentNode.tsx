@@ -3,7 +3,7 @@ import type { NodeProps, Node } from '@xyflow/react'
 import { FitAddon } from '@xterm/addon-fit'
 import { Terminal } from '@xterm/xterm'
 import { Bot, CheckCircle2, CircleEllipsis, FileCode2, Link2, Play, Square, TerminalSquare, TriangleAlert, Workflow } from 'lucide-react'
-import type { AgentModelOption, CanvasNodeRecord } from '@workshop/shared'
+import type { AgentModelOption, CanvasNodeRecord } from '@studio/shared'
 import { NodeFrame } from '../NodeFrame'
 import { useAppStore } from '../../store'
 import type { RunFeedEntry } from '../../run-feed'
@@ -43,9 +43,9 @@ export function AgentNode({ data, selected }: NodeProps<AgentFlowNode>): React.J
     terminal.open(terminalElement.current)
     fit.fit()
     terminal.writeln('\x1b[38;5;244mReady. Start the session to open this project.\x1b[0m')
-    const input = terminal.onData((value) => { if (runningRef.current) void window.workshop.terminal.write(record.id, value) })
-    const offOutput = window.workshop.terminal.onOutput((event) => { if (event.nodeId === record.id) terminal.write(event.data) })
-    const offExit = window.workshop.terminal.onExit((event) => { if (event.nodeId === record.id) { runningRef.current = false; setRunning(false); terminal.writeln(`\r\n\x1b[38;5;244mSession exited (${event.exitCode}).\x1b[0m`) } })
+    const input = terminal.onData((value) => { if (runningRef.current) void window.studio.terminal.write(record.id, value) })
+    const offOutput = window.studio.terminal.onOutput((event) => { if (event.nodeId === record.id) terminal.write(event.data) })
+    const offExit = window.studio.terminal.onExit((event) => { if (event.nodeId === record.id) { runningRef.current = false; setRunning(false); terminal.writeln(`\r\n\x1b[38;5;244mSession exited (${event.exitCode}).\x1b[0m`) } })
     terminalRef.current = terminal
     fitRef.current = fit
     let resizeFrame: number | null = null
@@ -61,7 +61,7 @@ export function AgentNode({ data, selected }: NodeProps<AgentFlowNode>): React.J
         if (!runningRef.current || (terminal.cols === lastCols && terminal.rows === lastRows)) return
         lastCols = terminal.cols
         lastRows = terminal.rows
-        void window.workshop.terminal.resize(record.id, lastCols, lastRows)
+        void window.studio.terminal.resize(record.id, lastCols, lastRows)
       })
     })
     observer.observe(terminalElement.current)
@@ -72,7 +72,7 @@ export function AgentNode({ data, selected }: NodeProps<AgentFlowNode>): React.J
       offOutput()
       offExit()
       terminal.dispose()
-      void window.workshop.terminal.stop(record.id)
+      void window.studio.terminal.stop(record.id)
     }
   }, [record.id])
 
@@ -84,7 +84,7 @@ export function AgentNode({ data, selected }: NodeProps<AgentFlowNode>): React.J
 
   useEffect(() => {
     let current = true
-    void window.workshop.terminal.detectModels(record.config.preset).then((options) => {
+    void window.studio.terminal.detectModels(record.config.preset).then((options) => {
       if (current) setModels(options)
     }).catch(() => {
       if (current) setModels([])
@@ -112,7 +112,7 @@ export function AgentNode({ data, selected }: NodeProps<AgentFlowNode>): React.J
     terminal.clear()
     setTerminalError('')
     try {
-      await window.workshop.terminal.start({
+      await window.studio.terminal.start({
         nodeId: record.id,
         cwd: workspace.projectRoot,
         command: record.config.command,
@@ -169,7 +169,7 @@ export function AgentNode({ data, selected }: NodeProps<AgentFlowNode>): React.J
         {presets.map((preset) => <option key={preset.id} value={preset.id} disabled={!preset.available}>{preset.label}{preset.available ? '' : ' — missing'}</option>)}
         <option value="custom">Custom command</option>
       </select>
-      <button className={running ? 'danger-icon' : ''} onClick={() => running ? void window.workshop.terminal.stop(record.id) : void start()} title={running ? 'Stop session' : 'Start session'}>{running ? <Square size={14} /> : <Play size={14} />}</button>
+      <button className={running ? 'danger-icon' : ''} onClick={() => running ? void window.studio.terminal.stop(record.id) : void start()} title={running ? 'Stop session' : 'Start session'}>{running ? <Square size={14} /> : <Play size={14} />}</button>
       <span className="mode-chip"><Workflow size={12} /> {record.config.permissionProfile}</span>
       {record.config.model && <span className="model-chip" title={`${record.config.model}${record.config.reasoningEffort ? ` / ${record.config.reasoningEffort}` : ''}`}>{record.config.model.replace('gpt-5.6-', '')}{record.config.reasoningEffort ? ` · ${record.config.reasoningEffort}` : ''}</span>}
     </div>

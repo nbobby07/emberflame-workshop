@@ -1,10 +1,10 @@
 import { DatabaseSync } from 'node:sqlite'
 import { mkdirSync } from 'node:fs'
 import { join } from 'node:path'
-import type { ApprovalRequest, StepRunRecord, WorkflowRunRecord, WorkspaceRecord, WorkspaceSummary } from '@workshop/shared'
-import { approvalRequestSchema, stepRunSchema, workflowRunSchema, workspaceSchema } from '@workshop/shared'
+import type { ApprovalRequest, StepRunRecord, WorkflowRunRecord, WorkspaceRecord, WorkspaceSummary } from '@studio/shared'
+import { approvalRequestSchema, stepRunSchema, workflowRunSchema, workspaceSchema } from '@studio/shared'
 
-export class WorkshopStore {
+export class StudioStore {
   private readonly db: DatabaseSync
 
   constructor(userDataPath: string) {
